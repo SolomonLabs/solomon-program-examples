@@ -1,0 +1,648 @@
+{
+    "address": "D4AiKFxjZBrhd6MeRAAj6wNxFcZJuRMBrXW9UpqeS8Ax",
+    "metadata": {
+        "name": "Vault Program",
+        "version": "0.1.0",
+        "spec": "0.1.0",
+        "description": "Solomon Labs vault program for minting and redeeming USDv."
+    },
+    "instructions": [
+        {
+            "name": "deposit",
+            "discriminator": [
+                242,
+                35,
+                198,
+                137,
+                82,
+                225,
+                242,
+                182
+            ],
+            "accounts": [
+                {
+                    "name": "system_program",
+                    "address": "11111111111111111111111111111111"
+                },
+                {
+                    "name": "token_program",
+                    "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+                },
+                {
+                    "name": "program_collateral",
+                    "docs": [
+                        "The program owned collateral"
+                    ],
+                    "writable": true,
+                    "pda": {
+                        "seeds": [
+                            {
+                                "kind": "const",
+                                "value": [
+                                    116,
+                                    111,
+                                    107,
+                                    101,
+                                    110,
+                                    45,
+                                    97,
+                                    99,
+                                    99,
+                                    111,
+                                    117,
+                                    110,
+                                    116
+                                ]
+                            },
+                            {
+                                "kind": "account",
+                                "path": "collateral_token_mint"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "caller_collateral",
+                    "docs": [
+                        "The caller owned collateral"
+                    ],
+                    "writable": true
+                },
+                {
+                    "name": "caller_vault_token",
+                    "docs": [
+                        "The caller owned vault token account"
+                    ],
+                    "writable": true
+                },
+                {
+                    "name": "exchange_rate",
+                    "pda": {
+                        "seeds": [
+                            {
+                                "kind": "const",
+                                "value": [
+                                    101,
+                                    120,
+                                    99,
+                                    104,
+                                    97,
+                                    110,
+                                    103,
+                                    101,
+                                    45,
+                                    114,
+                                    97,
+                                    116,
+                                    101
+                                ]
+                            },
+                            {
+                                "kind": "account",
+                                "path": "collateral_token_mint"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "user_permissions",
+                    "writable": true,
+                    "pda": {
+                        "seeds": [
+                            {
+                                "kind": "const",
+                                "value": [
+                                    118,
+                                    97,
+                                    117,
+                                    108,
+                                    116,
+                                    45,
+                                    115,
+                                    116,
+                                    97,
+                                    116,
+                                    101
+                                ]
+                            },
+                            {
+                                "kind": "account",
+                                "path": "minter"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "vault_token_mint",
+                    "writable": true,
+                    "pda": {
+                        "seeds": [
+                            {
+                                "kind": "const",
+                                "value": [
+                                    109,
+                                    105,
+                                    110,
+                                    116
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "collateral_token_mint",
+                    "docs": [
+                        "The collateral token mint address,",
+                        "we dont need any contraints here becauase we also need an exchange rate address",
+                        "that is owned by this program and associated with this mint"
+                    ],
+                    "writable": true
+                },
+                {
+                    "name": "vault_state",
+                    "writable": true,
+                    "pda": {
+                        "seeds": [
+                            {
+                                "kind": "const",
+                                "value": [
+                                    118,
+                                    97,
+                                    117,
+                                    108,
+                                    116,
+                                    45,
+                                    115,
+                                    116,
+                                    97,
+                                    116,
+                                    101
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "minter",
+                    "writable": true,
+                    "signer": true
+                }
+            ],
+            "args": [
+                {
+                    "name": "collat",
+                    "type": "u64"
+                }
+            ]
+        },
+        {
+            "name": "redeem",
+            "discriminator": [
+                184,
+                12,
+                86,
+                149,
+                70,
+                196,
+                97,
+                225
+            ],
+            "accounts": [
+                {
+                    "name": "system_program",
+                    "address": "11111111111111111111111111111111"
+                },
+                {
+                    "name": "token_program",
+                    "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+                },
+                {
+                    "name": "program_collateral",
+                    "docs": [
+                        "The program owned collateral"
+                    ],
+                    "writable": true,
+                    "pda": {
+                        "seeds": [
+                            {
+                                "kind": "const",
+                                "value": [
+                                    116,
+                                    111,
+                                    107,
+                                    101,
+                                    110,
+                                    45,
+                                    97,
+                                    99,
+                                    99,
+                                    111,
+                                    117,
+                                    110,
+                                    116
+                                ]
+                            },
+                            {
+                                "kind": "account",
+                                "path": "collateral_token_mint"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "caller_collateral",
+                    "docs": [
+                        "The caller owned collateral"
+                    ],
+                    "writable": true
+                },
+                {
+                    "name": "caller_vault_token",
+                    "docs": [
+                        "The caller owned vault token account"
+                    ],
+                    "writable": true
+                },
+                {
+                    "name": "exchange_rate",
+                    "pda": {
+                        "seeds": [
+                            {
+                                "kind": "const",
+                                "value": [
+                                    101,
+                                    120,
+                                    99,
+                                    104,
+                                    97,
+                                    110,
+                                    103,
+                                    101,
+                                    45,
+                                    114,
+                                    97,
+                                    116,
+                                    101
+                                ]
+                            },
+                            {
+                                "kind": "account",
+                                "path": "collateral_token_mint"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "user_permissions",
+                    "writable": true,
+                    "pda": {
+                        "seeds": [
+                            {
+                                "kind": "const",
+                                "value": [
+                                    118,
+                                    97,
+                                    117,
+                                    108,
+                                    116,
+                                    45,
+                                    115,
+                                    116,
+                                    97,
+                                    116,
+                                    101
+                                ]
+                            },
+                            {
+                                "kind": "account",
+                                "path": "redeemer"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "vault_token_mint",
+                    "writable": true,
+                    "pda": {
+                        "seeds": [
+                            {
+                                "kind": "const",
+                                "value": [
+                                    109,
+                                    105,
+                                    110,
+                                    116
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "vault_state",
+                    "writable": true,
+                    "pda": {
+                        "seeds": [
+                            {
+                                "kind": "const",
+                                "value": [
+                                    118,
+                                    97,
+                                    117,
+                                    108,
+                                    116,
+                                    45,
+                                    115,
+                                    116,
+                                    97,
+                                    116,
+                                    101
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "redeemer",
+                    "writable": true,
+                    "signer": true
+                },
+                {
+                    "name": "collateral_token_mint",
+                    "docs": [
+                        "The collateral token mint address,",
+                        "we dont need any contraints here becauase we also need an exchange rate address",
+                        "that is owned by this program and associated with this mint"
+                    ],
+                    "writable": true
+                }
+            ],
+            "args": [
+                {
+                    "name": "amt",
+                    "type": "u64"
+                }
+            ]
+        }
+    ],
+    "accounts": [
+        {
+            "name": "ExchangeRate",
+            "discriminator": [
+                228,
+                245,
+                195,
+                3,
+                212,
+                128,
+                10,
+                150
+            ]
+        },
+        {
+            "name": "Permissions",
+            "discriminator": [
+                197,
+                143,
+                173,
+                92,
+                111,
+                50,
+                127,
+                223
+            ]
+        },
+        {
+            "name": "VaultState",
+            "discriminator": [
+                228,
+                196,
+                82,
+                165,
+                98,
+                210,
+                235,
+                152
+            ]
+        }
+    ],
+    "events": [
+        {
+            "name": "DepositEvent",
+            "discriminator": [
+                120,
+                248,
+                61,
+                83,
+                31,
+                142,
+                107,
+                144
+            ]
+        },
+        {
+            "name": "RedeemEvent",
+            "discriminator": [
+                90,
+                114,
+                83,
+                146,
+                212,
+                26,
+                217,
+                59
+            ]
+        }
+    ],
+    "errors": [
+        {
+            "code": 6000,
+            "name": "NotAnApprovedMinter",
+            "msg": "The provided account is not an approved minter"
+        },
+        {
+            "code": 6001,
+            "name": "NotAnApprovedRedeemer",
+            "msg": "The provided account is not an approved redeemer"
+        },
+        {
+            "code": 6010,
+            "name": "MinterNotWhitelisted",
+            "msg": "The minter is not whitelisted"
+        },
+        {
+            "code": 6012,
+            "name": "RedeemerNotWhitelisted",
+            "msg": "The redeemer is not whitelisted"
+        },
+        {
+            "code": 6015,
+            "name": "MaxMintExceeded",
+            "msg": "Max mint for this block has been exceeded"
+        },
+        {
+            "code": 6016,
+            "name": "MaxRedeemExceeded",
+            "msg": "Max redeem for this block has been exceeded"
+        },
+        {
+            "code": 6017,
+            "name": "AssetNotSupported",
+            "msg": "Asset not supported by mint vault"
+        }
+    ],
+    "types": [
+        {
+            "name": "DepositEvent",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "who",
+                        "type": "pubkey"
+                    },
+                    {
+                        "name": "token_mint",
+                        "type": "pubkey"
+                    },
+                    {
+                        "name": "amt",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "collat",
+                        "type": "u64"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "ExchangeRate",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "asset",
+                        "type": "pubkey"
+                    },
+                    {
+                        "name": "deposit_rate",
+                        "docs": [
+                            "The deposit rate is defined in scaled units of stable coin per asset coin",
+                            "(1e9)"
+                        ],
+                        "type": "u64"
+                    },
+                    {
+                        "name": "redeem_rate",
+                        "docs": [
+                            "The redeem rate is defined in scaled units of asset coin per stable coin"
+                        ],
+                        "type": "u64"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Permissions",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "key",
+                        "type": "pubkey"
+                    },
+                    {
+                        "name": "can_mint",
+                        "type": "bool"
+                    },
+                    {
+                        "name": "can_redeem",
+                        "type": "bool"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "RedeemEvent",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "who",
+                        "type": "pubkey"
+                    },
+                    {
+                        "name": "token_mint",
+                        "type": "pubkey"
+                    },
+                    {
+                        "name": "amt",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "collat",
+                        "type": "u64"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "VaultState",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "vault_token_mint",
+                        "type": "pubkey"
+                    },
+                    {
+                        "name": "asset_managers",
+                        "type": {
+                            "vec": "pubkey"
+                        }
+                    },
+                    {
+                        "name": "role_managers",
+                        "type": {
+                            "vec": "pubkey"
+                        }
+                    },
+                    {
+                        "name": "withdraw_addresses",
+                        "type": {
+                            "vec": "pubkey"
+                        }
+                    },
+                    {
+                        "name": "admin",
+                        "type": "pubkey"
+                    },
+                    {
+                        "name": "bump",
+                        "type": "u8"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "WithdrawEvent",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "who",
+                        "type": "pubkey"
+                    },
+                    {
+                        "name": "token_mint",
+                        "type": "pubkey"
+                    },
+                    {
+                        "name": "amt",
+                        "type": "u64"
+                    }
+                ]
+            }
+        }
+    ]
+}

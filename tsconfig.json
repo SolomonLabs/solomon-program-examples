@@ -1,0 +1,35 @@
+{
+    "compilerOptions": {
+        "target": "ES2020",
+        "module": "CommonJS",
+        "lib": ["ES2022"],
+        "strict": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "composite": false,
+        "declaration": true,
+        "declarationMap": true,
+        "inlineSources": false,
+        "isolatedModules": true,
+        "moduleResolution": "node",
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "preserveWatchOutput": true,
+        "strictNullChecks": true,
+        "outDir": "dist",
+        "declarationDir": "dist/types",
+        "rootDir": "./src",
+        "baseUrl": "./src",
+        "paths": {
+            "@/*": ["*"]
+        },
+        "typeRoots": ["./node_modules/@types", "./src/typeRoots"],
+        "resolveJsonModule": true
+    },
+    "include": ["src", "src/programs/idl/*.json"],
+    "exclude": ["node_modules", "dist", "tests"]
+}

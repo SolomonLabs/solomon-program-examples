@@ -1,0 +1,67 @@
+{
+    "name": "solomon-program-examples",
+    "version": "1.0.0",
+    "description": "Examples for interacting with the Solomon Solana programs - Vault and Stake.",
+    "author": "Joshua Richardson <joshua@solomonlabs.org>",
+    "homepage": "https://github.com/SolomonLabs/solomon-program-examples#readme",
+    "contributors": [
+        {
+            "name": "Joshua Richardson",
+            "url": "https://github.com/JoshuaSolomonLabs",
+            "author": true
+        }
+    ],
+    "bugs": {
+        "url": "https://github.com/SolomonLabs/solomon-program-examples/issues",
+        "email": "joshua@solomonlabs.org"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/SolomonLabs/solomon-program-examples.git"
+    },
+    "license": "MIT",
+    "main": "src/main.ts",
+    "scripts": {
+        "examples": "tsx src/main.ts",
+        "examples-native": "tsx src/main-native.ts"
+    },
+    "dependencies": {
+        "@coral-xyz/anchor": "^0.30.1",
+        "@solana/spl-token": "^0.4.7",
+        "@solana/web3.js": "^1.93.1",
+        "dotenv": "16.5.0",
+        "tsx": "^4.20.3",
+        "typescript": "5.8.3"
+    },
+    "devDependencies": {
+        "@eslint/js": "9.33.0",
+        "@types/node": "24.0.10",
+        "@typescript-eslint/eslint-plugin": "^8.4.0",
+        "@typescript-eslint/parser": "^8.4.0",
+        "@typescript-eslint/typescript-estree": "^8.4.0",
+        "eslint": "9.33.0",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-config-turbo": "^2.5.6",
+        "eslint-import-resolver-typescript": "^4.4.4",
+        "eslint-plugin-import": "^2.32.0",
+        "eslint-plugin-prettier": "^5.5.4",
+        "eslint-plugin-react": "^7.37.5",
+        "eslint-plugin-react-hooks": "^5.2.0",
+        "globals": "^15.0.0",
+        "prettier": "3.6.2",
+        "prettier-plugin-organize-imports": "^3.2.4"
+    },
+    "resolutions": {
+        "typescript": "5.8.3"
+    },
+    "engines": {
+        "node": "^18",
+        "yarn": "^4.2.2"
+    },
+    "os": [
+        "darwin",
+        "linux",
+        "win32"
+    ],
+    "packageManager": "yarn@4.2.2"
+}
