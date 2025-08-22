@@ -266,5 +266,6 @@ MIT License - see [LICENSE](LICENSE) for details.
 - [Stake Program on Solscan](https://solscan.io/account/HSnn7bDvkZSEwujZDPtUcdo9KL7Conycgmy8m6mBFD5)
 - [USDv on Solscan](https://solscan.io/token/Ex5DaKYMCN6QWFA4n67TmMwsH8MJV68RX6YXTmVM532C)
 - [sUSDv on Solscan](https://solscan.io/token/pTA4St7D5WshfLUPBXoaxn5m8e3k2ort2DVt3gUTa17)
+- [Solomon TVL Attestations](https://github.com/SolomonLabs/attestations)
 
 ---
