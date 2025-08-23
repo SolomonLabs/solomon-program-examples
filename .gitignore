@@ -73,6 +73,9 @@ logs
 code-workspace
 .vs
 
+# python cache
+__pycache__
+
 # CI build artifacts
 cibuild
 
