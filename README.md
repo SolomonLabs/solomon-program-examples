@@ -7,7 +7,18 @@ A comprehensive reference implementation for interacting with Solomon Labs' Sola
 This repository provides production-ready examples for reading and parsing data from Solomon Labs' two core Solana programs:
 
 - **🏦 Vault Program** - Multi-asset vault management with dynamic exchange rates to USDv
-- **🥩 Stake Program** - Staking vault with vesting rewards (yield) and share conversions (USdv <-> sUSDv)
+- **🥩 Stake Program** - Staking vault with vesting rewards (yield) and share conversions (USdv ⇄ sUSDv)
+
+## 📂 Paths at a Glance
+
+- **TypeScript**
+    - Standard (web3.js + Anchor): `examples/anchor-solana-web3/`
+    - Zero-dependency (native fetch/crypto): `examples/zero-dependency/`
+    - Entrypoints via Yarn: `yarn examples`, `yarn examples-native`
+
+- **Python**
+    - Standard (uses `solders`): `python/standard/` — entry: `python/main.py`
+    - Zero-dependency (no web3/anchor): `python/zero_dependency/` — entry: `python/main_native.py`
 
 ## 🚀 Quick Start
 
@@ -248,6 +259,122 @@ const [stakeVaultPDA] = PublicKey.findProgramAddressSync([Buffer.from("vault-sta
 | `getUnvestedAmount()`  | Calculate unvested rewards/yield | `BN \| bigint`    |
 | `convertToShares()`    | Convert assets to shares         | `BN \| bigint`    |
 | `convertToAssets()`    | Convert shares to assets         | `BN \| bigint`    |
+
+---
+
+## 🐍 Python Examples
+
+### Quick Start (Python)
+
+**Prerequisites**
+
+- Python 3.11+
+- `pip`
+
+**Install & Run**
+
+```bash
+python -m venv .venv && . .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+# Standard (solders-based)
+python python/main.py
+
+# Zero-dependency (no web3/anchor)
+python python/main_native.py
+```
+
+> Uses the same `SOLANA_RPC_URL` from your root `.env`.
+
+**Output format**: matches the TypeScript examples —
+
+- Headings per program (Vault/Stake)
+- Labeled fields (admin, mints, managers, bump)
+- Exchange rates (deposit/redeem)
+- Example conversions (USDC/USDT ⇄ USDv)
+- Vesting math and share ↔ asset conversions
+
+### Vault Program Integration (Python)
+
+#### Functions
+
+| Function                                                   | Description                                              | Returns        |
+| ---------------------------------------------------------- | -------------------------------------------------------- | -------------- |
+| `pda_vault_state(program_id_b58)`                          | Derive `VaultState` PDA from `["vault-state"]`           | `(bytes, int)` |
+| `pda_exchange_rate(program_id_b58, asset_mint_b58)`        | Derive Exchange Rate PDA from `["exchange-rate", asset]` | `(bytes, int)` |
+| `get_vault_state(rpc, program_id)`                         | Fetch & decode vault state (base58 addresses)            | `dict`         |
+| `get_exchange_rate_for_asset(rpc, program_id, asset_mint)` | Fetch & decode one exchange-rate                         | `dict`         |
+
+#### Usage — Standard
+
+```python
+from standard.config import SOLANA_RPC_URL, VAULT_PROGRAM_ID, USDC_MINT
+from standard.rpc import SolanaRPC
+from standard.vault import get_vault_state, get_exchange_rate_for_asset
+from standard.utils import deposit_to_usdv
+
+rpc = SolanaRPC(SOLANA_RPC_URL)
+state = get_vault_state(rpc, VAULT_PROGRAM_ID)
+rate = get_exchange_rate_for_asset(rpc, VAULT_PROGRAM_ID, USDC_MINT)
+
+usdc_amount = 100_000_000  # 100 USDC (6 decimals)
+usdv_received = deposit_to_usdv(usdc_amount, 6, rate["depositRate"])
+```
+
+#### Usage — Zero-Dependency
+
+```python
+from zero_dependency.config import SOLANA_RPC_URL, VAULT_PROGRAM_ID, USDC_MINT
+from zero_dependency.rpc import SolanaRPC
+from zero_dependency.vault import get_vault_state, get_exchange_rate_for_asset
+
+rpc = SolanaRPC(SOLANA_RPC_URL)
+state = get_vault_state(rpc, VAULT_PROGRAM_ID)
+rate = get_exchange_rate_for_asset(rpc, VAULT_PROGRAM_ID, USDC_MINT)
+```
+
+### Stake Program Integration (Python)
+
+#### Functions
+
+| Function                                          | Description                                            | Returns        |
+| ------------------------------------------------- | ------------------------------------------------------ | -------------- |
+| `pda_stake_vault(stake_program, salt)`            | Derive Stake Vault PDA `["vault-state", salt]`         | `(bytes, int)` |
+| `pda_staking_token(stake_program, vault_pda)`     | Derive staking mint PDA `["staking-token", vault_pda]` | `(bytes, int)` |
+| `get_stake_vault_state(rpc, stake_program, salt)` | Fetch & decode stake vault                             | `dict`         |
+| `get_staking_mint_info(rpc, stake_program, salt)` | Fetch SPL mint for staking token                       | `dict`         |
+
+**Vesting & Conversions** (module: `python/*/utils.py`)
+| Function | Description | Returns |
+| --- | --- | --- |
+| `get_unvested_amount(vesting_amount, last_dist_unix, vesting_period_s, now_unix=None)` | Remaining locked rewards | `int` |
+| `convert_to_shares(asset_amount, total_assets, unvested, total_supply)` | USDv → sUSDv | `int` |
+| `convert_to_assets(shares_amount, total_assets, unvested, total_supply)` | sUSDv → USDv | `int` |
+
+#### Usage
+
+```python
+from zero_dependency.config import SOLANA_RPC_URL, STAKE_PROGRAM_ID
+from zero_dependency.rpc import SolanaRPC
+from zero_dependency.stake import get_stake_vault_state
+from zero_dependency.utils import get_unvested_amount, convert_to_shares, convert_to_assets
+
+rpc = SolanaRPC(SOLANA_RPC_URL)
+salt = bytes(8)  # example salt
+vault = get_stake_vault_state(rpc, STAKE_PROGRAM_ID, salt)
+
+unvested = get_unvested_amount(vault["vestingAmount"], vault["lastDistributionTime"], vault["vestingPeriod"])
+shares = convert_to_shares(1_000_000_000, vault["totalAssets"], unvested, vault["minShares"])  # 1000 USDv (9dp)
+assets = convert_to_assets(shares, vault["totalAssets"], unvested, vault["minShares"])
+```
+
+**Notes**
+
+- Rates are **Q9** fixed-point (9 decimal places).
+- USDv/sUSDv use 9 decimals; USDC/USDT use 6.
+- All returned public keys are **base58 strings**.
+
+---
 
 ## 📄 License
 
